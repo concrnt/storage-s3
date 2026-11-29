@@ -10,5 +10,3 @@ jobs:
       contents: read
       packages: write
     uses: concrnt/workflows/.github/workflows/docker-build.yml@main
-    with:
-      no-cache-filters: runtime

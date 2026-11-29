@@ -1,4 +1,4 @@
-FROM golang:latest AS coreBuilder
+FROM golang:1.27 AS coreBuilder
 WORKDIR /work
 
 ARG VERSION
@@ -10,11 +10,10 @@ RUN VERSION=${VERSION:-$(git describe)} \
     BUILD_MACHINE=$(uname -srmo) \
     BUILD_TIME=$(date) \
     GO_VERSION=$(go version) \
-    go build -ldflags "-s -w -X main.version=${VERSION} -X \"main.buildMachine=${BUILD_MACHINE}\" -X \"main.buildTime=${BUILD_TIME}\" -X \"main.goVersion=${GO_VERSION}\"" -o mediaserver
+    CGO_ENABLED=0 go build -ldflags "-s -w -X main.version=${VERSION} -X \"main.buildMachine=${BUILD_MACHINE}\" -X \"main.buildTime=${BUILD_TIME}\" -X \"main.goVersion=${GO_VERSION}\"" -o mediaserver
 
-FROM ubuntu:latest AS runtime
-RUN apt-get update && apt-get install -y ca-certificates curl --no-install-recommends && rm -rf /var/lib/apt/lists/*
+FROM gcr.io/distroless/static-debian13
 
-COPY --from=coreBuilder /work/mediaserver /usr/local/bin
+COPY --from=coreBuilder /work/mediaserver /usr/local/bin/mediaserver
 
 CMD ["mediaserver"]
