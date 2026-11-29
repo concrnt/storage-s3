@@ -1,0 +1,11 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v*.*.*' ]
+
+jobs:
+  goreleaser:
+    permissions:
+      contents: write
+    uses: concrnt/workflows/.github/workflows/goreleaser.yml@main
