@@ -125,7 +125,10 @@ func main() {
 	e.GET("/user", func(c *echo.Context) error {
 		ctx := c.Request().Context()
 
-		requester := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		requester, ok := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		if !ok {
+			return c.JSON(401, map[string]any{"error": "unauthorized"})
+		}
 
 		quota := defaultQuota
 		requesterTag, ok := ctx.Value(interop.RequesterTagCtxKey).(tags.Tags)
@@ -157,7 +160,10 @@ func main() {
 		body := c.Request().Body
 		header := c.Request().Header
 
-		requester := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		requester, ok := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		if !ok {
+			return c.JSON(401, map[string]any{"error": "unauthorized"})
+		}
 
 		contentType := header.Get("Content-Type")
 
@@ -234,7 +240,10 @@ func main() {
 	e.POST("/presign", func(c *echo.Context) error {
 		ctx := c.Request().Context()
 
-		requester := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		requester, ok := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		if !ok {
+			return c.JSON(401, map[string]any{"error": "unauthorized"})
+		}
 
 		quota := defaultQuota
 		requesterTag, ok := ctx.Value(interop.RequesterTagCtxKey).(tags.Tags)
@@ -363,7 +372,10 @@ func main() {
 	e.GET("/files", func(c *echo.Context) error {
 		ctx := c.Request().Context()
 
-		requester := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		requester, ok := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		if !ok {
+			return c.JSON(401, map[string]any{"error": "unauthorized"})
+		}
 
 		afterStr := c.QueryParam("after")
 		beforeStr := c.QueryParam("before")
@@ -451,7 +463,10 @@ func main() {
 	e.DELETE("/file/:id", func(c *echo.Context) error {
 		ctx := c.Request().Context()
 
-		requester := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		requester, ok := ctx.Value(interop.RequesterCtxKey).(interop.Entity)
+		if !ok {
+			return c.JSON(401, map[string]any{"error": "unauthorized"})
+		}
 
 		id := c.Param("id")
 
